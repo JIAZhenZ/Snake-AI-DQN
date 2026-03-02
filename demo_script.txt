@@ -1,0 +1,40 @@
+# Snake AI Demo - Script (~3 min)
+
+## Opening
+
+Hi, I'm [YOUR NAME]. For my CDS524 assignment, I built a Snake game
+where an AI learns to play using Deep Q-Learning. Let me show you how it works.
+
+## Demo 1: Training (python train.py)
+
+I'm starting the training now. On screen you can see the snake game
+and a live score chart.
+
+The agent sees an 11-dimensional state — danger ahead, current direction,
+and where the food is. It picks from three actions: straight, right, or left.
+
+I use a DQN with layers of 256 and 128 neurons to predict Q-values.
+Early on, the agent explores randomly — you can see it dies fast.
+As epsilon decays, it starts exploiting what it learned.
+
+The reward is +10 for food, -10 for death, and a small +1/-1 for
+getting closer or farther from the food. This shaping was key —
+without it, learning was extremely slow.
+
+After 200 episodes, the score clearly trends upward.
+
+## Demo 2: AI Playing (python play.py --games 10)
+
+Now I load the trained model. Watch how the snake moves directly toward
+food and avoids walls and itself. Much better than the random behavior
+we saw earlier.
+
+## Demo 3: Human Mode (python play.py --human)
+
+Now I play it myself with arrow keys. As you can see, it's hard to
+beat the AI — it reacts instantly while I can't.
+
+## Closing
+
+That's my project. Deep Q-Learning with experience replay and reward
+shaping works well for this game. Thanks for watching.
